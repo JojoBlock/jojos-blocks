@@ -187,7 +187,7 @@ coloring-book-store/
 ├── js/main.js          # homepage only: rendering, modal, FAQ, newsletter — no need to edit
 ├── assets/archive/placeholder-covers/ # the four unused SVG placeholder covers, archived 14 Nov 2026
 ├── assets/favicon.svg      # old favicon (kept, no longer referenced)
-├── assets/profile-logo.jpg # brand logo — the exact file used as the Gumroad profile picture (800x800 coral logo, SHA-256 bfeb971a97a94eadca759e9052424f9ce031febc06d0d27651e7bdce590a08b5); also the site favicon and header/footer logo
+├── assets/logo-jojos-blocks-blue-1.png # brand logo — final Blue 1 mark (1600x1600, royal blue, white JB); header/footer logo, JSON-LD Organization logo, and source for the favicon PNGs + apple-touch-icon (old coral logo file removed — the Gumroad profile picture is a separate copy, not in this repo)
 ├── 404.html            # branded custom 404 page (added 14 Nov 2026)
 ├── refund-policy.html  # DRAFT refund & support policy — pending owner approval + legal review
 ├── robots.txt
