@@ -508,7 +508,7 @@ function articleJsonLd(a, ogImage) {
     "datePublished": a.datePublished,
     "dateModified": a.datePublished,
     "author": { "@type": "Organization", "name": "JoJo's Blocks" },
-    "publisher": { "@type": "Organization", "name": "JoJo's Blocks", "logo": { "@type": "ImageObject", "url": DATA.site.domain + "/assets/profile-logo.jpg" } }
+    "publisher": { "@type": "Organization", "name": "JoJo's Blocks", "logo": { "@type": "ImageObject", "url": DATA.site.domain + "/assets/logo-jojos-blocks-blue-1.png" } }
   }, null, 2) + "\n</script>";
 }
 
