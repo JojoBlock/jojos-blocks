@@ -239,6 +239,20 @@ if ($('#tabSearch')) $('#tabSearch').addEventListener('click', e => { e.preventD
 
   function cardHtml(kind, it) {
     if (kind === 'products') {
+      if (it.directUrl) {
+        // Marketplace direct link (Shopify, 2026-11-28): no detail page — the
+        // cover, title and button all link straight to the store product
+        // page. Gated on directUrl, so existing items are unaffected.
+        const badge = it.badge ? '<span class="badge">' + it.badge + '</span>' : '';
+        const price = it.salePrice ? '<div class="price-row"><span class="price">' + it.salePrice + '</span></div>' : '';
+        const go = it.goLabel || 'View on our store \u2192';
+        return '<article class="card af-card" data-id="' + it.key + '" data-cat="' + it.filterKey + '" data-price="' + (it.salePriceNum ?? '') + '">'
+          + '<div class="cover"><a href="' + it.directUrl + '" target="_blank" rel="noopener sponsored" aria-label="View ' + it.title.replace(/"/g, '&quot;') + ' on our store"><img src="' + it.thumb + '" alt="' + (it.coverAlt || it.title).replace(/"/g, '&quot;') + '" loading="lazy"></a></div>'
+          + '<div class="body">' + badge + '<span class="tag">' + it.categoryName + ' \u00b7 ' + it.merchant + '</span>'
+          + '<h3><a href="' + it.directUrl + '" target="_blank" rel="noopener sponsored">' + it.title + '</a></h3>'
+          + '<p class="meta">' + (it.type || '') + '</p>' + price
+          + '<div class="actions"><a class="btn btn-accent" href="' + it.directUrl + '" target="_blank" rel="noopener sponsored" data-affiliate="' + it.key + '">' + go + '</a></div></div></article>';
+      }
       if (it.affiliateUrl) {
         // Affiliate showcase item (Creative Fabrica / Impact, 2026-11-21):
         // the card opens the item's own detail page (shop/<slug>.html) —
@@ -370,6 +384,7 @@ if (PAGE) {
   const params = new URLSearchParams(window.location.search);
   const state = {
     filter: params.get('category') || params.get('filter') || 'all',
+    group: params.get('group') || 'all',
     age: params.get('age') || 'any',
     sort: params.get('sort') || (PAGE.kind === 'articles' ? 'newest' : 'featured'),
     q: params.get('q') || '',
@@ -379,6 +394,7 @@ if (PAGE) {
     page: Math.max(1, parseInt(params.get('page') || '1', 10) || 1),
     sub: params.get('sub') || ''
   };
+  const GROUP_LABEL = { own: 'Our Own Products', printify: 'Printify Merch', affiliate: 'Affiliate Products' };
   const grid = $('#listingGrid');
   const countEl = $('#pageCount');
   const emptyEl = $('#listingEmpty');
@@ -403,6 +419,7 @@ if (PAGE) {
     }
     let items = PAGE.items.filter(it => {
       if (state.filter !== 'all' && !PAGE.lockFilter && !filterMatch(it, state.filter)) return false;
+      if (state.group !== 'all' && it.group && it.group !== state.group) return false;
       if (state.sub && it.sub !== state.sub) return false;
       if (state.topic !== 'all' && !(it.tags || []).includes(state.topic)) return false;
       if (state.format !== 'all' && it.formatKey !== state.format) return false;
@@ -549,7 +566,7 @@ if (PAGE) {
     const pages = Math.max(1, Math.ceil(total / PAGE.pageSize));
     const page = Math.min(state.page, pages);
     const isFrIndex = JB.page === 'listing' && PAGE.kind === 'resources';
-    const filtered = state.filter !== 'all' || !!state.q || state.topic !== 'all' || state.format !== 'all' || state.price !== 'all' || state.age !== 'any' || !!state.sub;
+    const filtered = state.filter !== 'all' || state.group !== 'all' || !!state.q || state.topic !== 'all' || state.format !== 'all' || state.price !== 'all' || state.age !== 'any' || !!state.sub;
     const showAll = isFrIndex && filtered;
     const shown = showAll ? items : (viaLoadMore ? items.slice(0, page * PAGE.pageSize) : items.slice((page - 1) * PAGE.pageSize, page * PAGE.pageSize));
     renderedPages = page;
@@ -560,7 +577,7 @@ if (PAGE) {
         emptyEl.classList.add('show');
       } else emptyEl.classList.remove('show');
     }
-    const active = state.filter !== 'all' || state.age !== 'any' || !!state.q || state.topic !== 'all' || state.format !== 'all' || state.price !== 'all' || state.page > 1 || !!state.sub;
+    const active = state.filter !== 'all' || state.group !== 'all' || state.age !== 'any' || !!state.q || state.topic !== 'all' || state.format !== 'all' || state.price !== 'all' || state.page > 1 || !!state.sub;
     if (countEl) {
       countEl.hidden = !active;
       if (active) countEl.textContent = 'Showing ' + total + ' ' + PAGE.countNoun + (total === 1 ? '' : 's') + '.';
@@ -586,6 +603,7 @@ if (PAGE) {
   function syncUrl() {
     const u = new URLSearchParams();
     if (state.filter !== 'all' && !PAGE.lockFilter) u.set(PAGE.filterParam || 'category', state.filter);
+    if (state.group !== 'all') u.set('group', state.group);
     if (state.sub) u.set('sub', state.sub);
     if (state.age !== 'any') u.set('age', state.age);
     if (state.sort !== 'featured') u.set('sort', state.sort);
@@ -601,6 +619,7 @@ if (PAGE) {
     const box = $('#activeFilters'); if (!box) return;
     const chips = [];
     if (state.filter !== 'all') chips.push({ k: 'filter', label: (PAGE.filterLabel && PAGE.filterLabel[state.filter]) || state.filter });
+    if (state.group !== 'all') chips.push({ k: 'group', label: GROUP_LABEL[state.group] || state.group });
     if (state.sub) {
       const subBtn = document.querySelector('#subCatRow [data-sub="' + state.sub + '"]');
       chips.push({ k: 'sub', label: subBtn ? subBtn.textContent.trim() : state.sub });
@@ -614,6 +633,7 @@ if (PAGE) {
     box.querySelectorAll('[data-clear]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.clear;
       if (k === 'filter') { state.filter = 'all'; state.sub = ''; }
+      if (k === 'group') state.group = 'all';
       if (k === 'sub') state.sub = '';
       if (k === 'age') state.age = 'any';
       if (k === 'topic') state.topic = 'all';
@@ -626,6 +646,7 @@ if (PAGE) {
   }
   function syncControls() {
     $$('#listingChips .chip[data-filter]').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.filter === state.filter)));
+    $$('#groupChips .chip[data-group]').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.group === state.group)));
     // Contextual sub-categories (Free Resources index only): when a main
     // category tab is tapped, show that category's sub-categories right
     // under the filter chips; tapping a sub-category opens its page.
@@ -661,6 +682,12 @@ if (PAGE) {
     const subRowEl = $('#subCatRow'); if (subRowEl) subRowEl.classList.remove('expanded');
     const sv = $('#subViewAll'); if (sv) sv.textContent = 'View All \u2192';
     gaEvent('filter_use', { filter_value: state.filter, page: window.location.pathname });
+  });
+  const groupBox = $('#groupChips');
+  if (groupBox) groupBox.addEventListener('click', e => {
+    const b = e.target.closest('[data-group]'); if (!b) return;
+    state.group = b.dataset.group; state.page = 1; viaLoadMore = false; syncUrl(); render();
+    gaEvent('filter_use', { filter_value: 'group:' + state.group, page: window.location.pathname });
   });
   const subRowBox = $('#subCatRow');
   if (subRowBox) subRowBox.addEventListener('click', e => {
