@@ -345,6 +345,10 @@ a.chip{text-decoration:none}
 .af-section>h2{font-size:22px;margin:0 0 6px}
 .af-section>.af-section-intro{color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 16px;max-width:640px}
 .af-card .af-price-note{font-size:13px;color:var(--muted);margin-top:4px}
+.offer-note{font-size:13px;color:var(--muted);margin-top:4px}
+.pb-label{font-size:13px;color:var(--muted);margin-top:4px}
+.empty{display:none}
+.empty.show{display:block}
 .af-card .af-desc{font-size:14px;color:var(--muted);line-height:1.5;margin:8px 0 0}
 /* Brand tile for Impact cards (no product photo — the brand name is the cover) */
 .af-card .cover .af-brand{font-family:'Archivo',sans-serif;font-size:26px;font-weight:800;line-height:1.15;color:var(--ink);text-align:center;padding:20px}
