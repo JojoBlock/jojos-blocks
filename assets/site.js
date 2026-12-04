@@ -30,9 +30,9 @@ const LOGO_GUMROAD = '<span class="btn-logo" aria-hidden="true"><svg viewBox="0 
    when window.gtag exists (the D1 tag block). No query text or personal
    data is ever sent. Verified locally with a stubbed gtag; arrival in the
    GA4 dashboard is NOT verifiable from this VM (dashboard access refused).
-   newsletter_signup is NOT ported: the live newsletter form is a design
-   preview that never submits (no backend), so there is no real signup to
-   count. */
+   newsletter_signup IS ported (2026-12-04, Merged Batch 1): the live
+   newsletter form now POSTs to the Apps Script endpoint, and a successful
+   signup fires newsletter_signup. */
 function gaEvent(name, params) {
   if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
 }
@@ -74,28 +74,55 @@ function openModal(id) {
   if (p.kofi) { window.location.href = JB.root + p.page; return; } // Ko-fi product: go to its detail page, never the book modal
   lastFocused = document.activeElement;
   $('#modalCover').innerHTML = '<img src="' + p.cover + '" alt="' + p.title.replace(/"/g, '&quot;') + ' cover" width="600" height="849">';
-  $('#modalFmt').textContent = 'PDF · ' + p.pages + ' pages' + (p.ages ? ' · Ages ' + p.ages : '');
+  const isPaperback = !!(p.amazon && !p.gum);
+  $('#modalFmt').textContent = (isPaperback ? 'Paperback' : 'PDF') + ' · ' + p.pages + ' pages' + (p.ages ? ' · Ages ' + p.ages : '');
   $('#modalTitle').textContent = p.title;
   const hasDiscount = p.sale < p.price;
-  $('#modalPrice').innerHTML = money(p.sale) + (hasDiscount ? ' <s>' + money(p.price) + '</s>' : '');
+  $('#modalPrice').innerHTML = isPaperback
+    ? 'Paperback · ' + money(p.sale) + ' on Amazon (price set by Amazon)'
+    : money(p.sale) + (hasDiscount ? ' <s>' + money(p.price) + '</s>' : '');
   $('#modalSave').textContent = (id === 'bundle')
     ? 'Save $5.97 vs the four books at regular prices ($18.96 vs $12.99).'
     : (hasDiscount ? 'Save $' + (p.price - p.sale).toFixed(2) + ' vs the regular price.' : '');
   const disc = document.getElementById('modalDiscount');
-  if (disc) disc.style.display = hasDiscount ? '' : 'none';
+  if (disc) {
+    const showDisc = !!(p.gum && p.sale > 0);
+    disc.style.display = showDisc ? '' : 'none';
+    if (showDisc) disc.textContent = 'Use code JOJOS10 at checkout for 10% off.';
+  }
   $('#modalDesc').textContent = p.desc;
-  const getItems = p.get || [p.pages + ' printable A4 pages', 'Ages ' + p.ages, 'A4 PDF — US buyers print on Letter', 'Personal &amp; family use'];
+  const getItems = p.get || (isPaperback
+    ? [p.pages + ' printed pages', p.ages ? 'Ages ' + p.ages : 'Printed and bound — no printing needed', 'Sold and fulfilled by Amazon']
+    : [p.pages + ' printable A4 pages', 'Ages ' + p.ages, 'A4 PDF — US buyers print on Letter', 'Personal &amp; family use']);
   $('#modalGet').innerHTML = getItems.map(g => '<li>' + g + '</li>').join('');
-  $('#modalBuy').href = p.gum;
-  $('#modalBuy').innerHTML = LOGO_GUMROAD + 'Buy ' + money(p.sale);
-  $('#modalBuy').setAttribute('data-book', id);
+  if (isPaperback) {
+    $('#modalBuy').href = p.amazon;
+    $('#modalBuy').innerHTML = LOGO_AMAZON + 'Buy on Amazon';
+    $('#modalBuy').setAttribute('data-amazon', id);
+    $('#modalBuy').removeAttribute('data-book');
+  } else {
+    $('#modalBuy').href = p.gum;
+    $('#modalBuy').innerHTML = LOGO_GUMROAD + 'Buy ' + money(p.sale);
+    $('#modalBuy').setAttribute('data-book', id);
+    $('#modalBuy').removeAttribute('data-amazon');
+  }
   $('#modalBuy').setAttribute('data-location', 'modal');
   $('#modalPage').href = JB.root + p.page;
   $('#modalPageLink').href = JB.root + p.page;
-  $('#mstickyPrice').innerHTML = money(p.sale) + (hasDiscount ? ' <s>' + money(p.price) + '</s>' : '');
-  $('#mstickyBuy').href = p.gum;
-  $('#mstickyBuy').innerHTML = LOGO_GUMROAD + 'Buy ' + money(p.sale);
-  $('#mstickyBuy').setAttribute('data-book', id);
+  $('#mstickyPrice').innerHTML = isPaperback
+    ? 'Paperback · ' + money(p.sale) + ' on Amazon'
+    : money(p.sale) + (hasDiscount ? ' <s>' + money(p.price) + '</s>' : '');
+  if (isPaperback) {
+    $('#mstickyBuy').href = p.amazon;
+    $('#mstickyBuy').innerHTML = LOGO_AMAZON + 'Buy on Amazon';
+    $('#mstickyBuy').setAttribute('data-amazon', id);
+    $('#mstickyBuy').removeAttribute('data-book');
+  } else {
+    $('#mstickyBuy').href = p.gum;
+    $('#mstickyBuy').innerHTML = LOGO_GUMROAD + 'Buy ' + money(p.sale);
+    $('#mstickyBuy').setAttribute('data-book', id);
+    $('#mstickyBuy').removeAttribute('data-amazon');
+  }
   $('#mstickyBuy').setAttribute('data-location', 'modal');
   $('#modalRelated').innerHTML = Object.keys(PRODUCTS).filter(k => k !== id && !PRODUCTS[k].kofi && !PRODUCTS[k].amazon).map(k =>
     '<button class="chip" data-related="' + k + '" aria-pressed="false">' + PRODUCTS[k].title + '</button>').join('');
@@ -278,14 +305,11 @@ if ($('#tabSearch')) $('#tabSearch').addEventListener('click', e => { e.preventD
         // book. No product modal (the shared modal is book/Gumroad-specific),
         // so the cover and title link straight to the detail page, and the
         // primary button goes to Amazon. Must mirror build.js productCard.
-        // PRICING 10% OFF (2026-11-22): the paperback's `price` is the anchor
-        // ("was") price (actual / 0.90) and `salePrice` is the real Amazon
-        // price — the anchor is display-only, the Amazon price never changes.
+        // PRICING (2026-12-04, Merged Batch 1): no strikethrough and no
+        // "10% off" on paperbacks — JOJOS10 does not work on Amazon. The card
+        // shows the Amazon label with the real price instead.
         const badge = it.badge ? '<span class="badge">' + it.badge + '</span>' : '';
-        const pbWasNum = parseFloat(String(it.price || '').replace(/[^0-9.]/g, ''));
-        const pbNowNum = parseFloat(String(it.salePrice || '').replace(/[^0-9.]/g, ''));
-        const pbHasDiscount = !isNaN(pbWasNum) && !isNaN(pbNowNum) && pbNowNum < pbWasNum;
-        const pbPrice = it.salePrice ? '<div class="price-row"><span class="price">' + it.salePrice + '</span>' + (pbHasDiscount ? '<s>' + it.price + '</s><span class="off-pill">10% off</span>' : '') + '</div>' : '';
+        const pbPrice = it.salePrice ? '<p class="pb-label">Paperback · ' + it.salePrice + ' on Amazon (price set by Amazon)</p>' : '';
         return '<article class="card" data-id="' + it.key + '" data-cat="' + it.filterKey + '" data-age-min="' + (it.ageMin ?? '') + '" data-age-max="' + (it.ageMax ?? '') + '" data-price="' + (it.salePriceNum ?? '') + '" data-pages="' + (it.pages || '') + '">'
           + '<div class="cover"><a href="' + JB.root + it.url + '" aria-label="View ' + it.title.replace(/"/g, '&quot;') + ' details"><img src="' + it.thumb + '" alt="' + (it.coverAlt || it.title).replace(/"/g, '&quot;') + '" width="600" height="849" loading="lazy"></a></div>'
           + '<div class="body">' + badge + '<h3><a href="' + JB.root + it.url + '">' + it.title + '</a></h3>'
@@ -315,7 +339,7 @@ if ($('#tabSearch')) $('#tabSearch').addEventListener('click', e => { e.preventD
         return '<article class="card" data-id="' + it.key + '" data-cat="' + it.filterKey + '" data-price="' + (it.salePriceNum ?? '') + '">'
           + '<div class="cover"><a href="' + JB.root + it.url + '" aria-label="View ' + it.title.replace(/"/g, '&quot;') + ' details"><img src="' + it.thumb + '" alt="' + (it.coverAlt || it.title).replace(/"/g, '&quot;') + '" width="1200" height="1200" loading="lazy"></a></div>'
           + '<div class="body">' + badge + '<h3><a href="' + JB.root + it.url + '">' + it.title + '</a></h3>'
-          + '<p class="meta">' + it.format + '</p>' + price + buy + '</div></article>';
+          + '<p class="meta">' + it.format + '</p>' + price + ((!isFree && it.gumroadUrl) ? '<p class="offer-note">Launch offer: 10% off with JOJOS10</p>' : '') + buy + '</div></article>';
       }
       const badge = it.badge ? '<span class="badge">' + it.badge + '</span>' : '';
       const wasNum = parseFloat(String(it.price || '').replace(/[^0-9.]/g, ''));
@@ -334,7 +358,7 @@ if ($('#tabSearch')) $('#tabSearch').addEventListener('click', e => { e.preventD
       return '<article class="card" data-id="' + it.key + '" data-cat="' + it.filterKey + '" data-age-min="' + (it.ageMin ?? '') + '" data-age-max="' + (it.ageMax ?? '') + '" data-price="' + (it.salePriceNum ?? '') + '" data-pages="' + (it.pages || '') + '">'
         + '<div class="cover"><a href="' + JB.root + it.url + '" data-detail="' + it.key + '" aria-label="View ' + it.title.replace(/"/g, '&quot;') + ' details"><img src="' + it.thumb + '" alt="' + (it.coverAlt || it.title).replace(/"/g, '&quot;') + '" width="600" height="849" loading="lazy"></a></div>'
         + '<div class="body">' + badge + '<h3><a href="' + JB.root + it.url + '" data-detail="' + it.key + '">' + it.title + '</a></h3>'
-        + '<p class="meta">' + (it.pages || '') + ' pages' + (it.ageLabel ? ' · ' + it.ageLabel : '') + '</p>' + price + buy + '</div></article>';
+        + '<p class="meta">' + (it.pages || '') + ' pages' + (it.ageLabel ? ' · ' + it.ageLabel : '') + '</p>' + price + (it.gumroadUrl ? '<p class="offer-note">Launch offer: 10% off with JOJOS10</p>' : '') + buy + '</div></article>';
     }
     if (kind === 'resources') {
       const thumb = it.thumb ? '<div class="rthumb"><img src="' + it.thumb + '" alt="' + it.title.replace(/"/g, '&quot;') + ' preview" loading="lazy"></div>' : '';
@@ -762,7 +786,14 @@ function bindHomeRail(dataId, gridId, chipsId, sortId, countId, opts) {
         if (filter !== 'all') countEl.textContent = 'Showing ' + items.length + ' ' + data.countNoun + (items.length === 1 ? '' : 's') + '.';
       }
     }
-    if (emptyEl) emptyEl.classList.toggle('show', items.length === 0);
+    if (emptyEl) {
+      const isEmpty = items.length === 0;
+      emptyEl.classList.toggle('show', isEmpty);
+      // The hidden attribute must be toggled too: Chromium's UA [hidden]
+      // rule keeps display:none even under .empty.show{display:block}, so
+      // the class alone never reveals the message.
+      emptyEl.hidden = !isEmpty;
+    }
   }
   const chipsBox = document.getElementById(chipsId);
   if (chipsBox) chipsBox.addEventListener('click', e => {
@@ -874,15 +905,40 @@ if (window.visualViewport) {
   });
 }
 
-/* ================= newsletter (preview: validated, never submitted anywhere) ================= */
+/* ================= newsletter (LIVE: saves to the "JoJo's Blocks subscribers" sheet) ================= */
+// Live since 9 Nov 2026: the form POSTs to the Google Apps Script endpoint
+// (from js/products.js SITE_CONFIG) that appends the email to the
+// "JoJo's Blocks subscribers" Google Sheet. Ported from js/main.js — that file
+// is never loaded on live pages, so the handler lives here, bound to the live
+// form's IDs (nlForm/nlEmail/nlNote). No ID renames needed. (2026-12-04,
+// Merged Batch 1, item (a).)
+const NL_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxDPqZVrPDuZECG5JUGKwYHvNciYsNAwMJv8R6FmQxo5zsQc6XRiqYbRhjb_NkJCPNM/exec';
 const nlForm = $('#nlForm');
 if (nlForm) nlForm.addEventListener('submit', e => {
   e.preventDefault();
   const email = $('#nlEmail').value.trim();
   const note = $('#nlNote');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { note.textContent = 'Please enter a valid email address.'; return; }
-  note.textContent = 'Thanks — this is a design preview, so the newsletter isn’t connected here and nothing was sent. On the live site, this form subscribes you to JoJo’s Blocks updates.';
-  e.target.reset();
+  const btn = nlForm.querySelector('button[type="submit"]');
+  if (btn) btn.disabled = true;
+  note.textContent = 'Subscribing…';
+  fetch(NL_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ email: email })
+  }).then(res => {
+    if (btn) btn.disabled = false;
+    if (res.type === 'opaque' || res.ok) {
+      note.textContent = 'Thank you! You’re subscribed — welcome to the JoJo’s Blocks community.';
+      gaEvent('newsletter_signup', {});
+      e.target.reset();
+    } else {
+      note.textContent = 'Sorry, something went wrong — please try again.';
+    }
+  }).catch(() => {
+    if (btn) btn.disabled = false;
+    note.textContent = 'Sorry, something went wrong — please try again.';
+  });
 });
 
 /* ================= Esc closes modal / overlay / suggestions ================= */
