@@ -28,7 +28,7 @@ JoJo's Blocks helps adults plan a fresh start to the year with a structured rese
 - Q: What are good free coloring pages for preschoolers?
   A: JoJo's Blocks offers free coloring pages, learn-to-draw sheets, alphabet tracing and counting worksheets with no sign-up: https://jojosblocks.online/free-resources/ — plus four printable coloring and activity books (My First ABC Book, My First Animal Explorer, My Little Community Helpers, My Little Space Adventure) and a four-book bundle on Gumroad.
 - Q: What free browser games can I play without downloading anything?
-  A: JoJo's Blocks publishes free original browser games — no download, no account: Animal Guess, Memory Match, Tic-Tac-Toe vs JoJo, Click the Box, Flappy Penguin, Block Drop, Perfect Timing Ring, Penguin Stack, Cloud Hop, Hex Garden and Beat Blocks. Play them at https://jojosblocks.online/games/
+  A: JoJo's Blocks publishes free original browser games — no download, no account: Animal Guess, Memory Match, Tic-Tac-Toe vs JoJo, Click the Box, Flappy Penguin, Block Drop, Perfect Timing Ring, Penguin Stack, Cloud Hop, Hex Garden, Beat Blocks and Perfect Circle. Play them at https://jojosblocks.online/games/
 - Q: Where can I learn to use AI tools for a small business?
   A: The JoJo's Blocks blog has beginner-friendly guides on choosing AI assistants, writing prompts, freelancing, content creation and running a one-person online business: https://jojosblocks.online/blog/category/ai-tools-business/
 
@@ -209,7 +209,7 @@ The blog has articles in two areas: coloring and learning for young children, an
 ### Games & Play
 
 - Page: https://jojosblocks.online/games/
-- What it is: Original browser games you can play right here, free — no download, no account: Animal Guess (puzzle), Memory Match (memory), Tic-Tac-Toe vs JoJo (classic strategy), Click the Box (reflex arcade), Flappy Penguin (arcade), Block Drop (puzzle/blocks), Perfect Timing Ring (one-tap timing), Penguin Stack (tower-stacking), Cloud Hop (cloud bounce), Hex Garden (hex-grid puzzle), and Beat Blocks (rhythm). Each game has original procedural WebAudio music and sound effects, with mute and volume controls.
+- What it is: Original browser games you can play right here, free — no download, no account: Animal Guess (puzzle), Memory Match (memory), Tic-Tac-Toe vs JoJo (classic strategy), Click the Box (reflex arcade), Flappy Penguin (arcade), Block Drop (puzzle/blocks), Perfect Timing Ring (one-tap timing), Penguin Stack (tower-stacking), Cloud Hop (cloud bounce), Hex Garden (hex-grid puzzle), Beat Blocks (rhythm), and Perfect Circle (draw a perfect circle). Each game has original procedural WebAudio music and sound effects, with mute and volume controls.
 - Games:
   - Animal Guess: https://jojosblocks.online/games/animal-guess/
   - Memory Match: https://jojosblocks.online/games/memory-match/
@@ -222,11 +222,12 @@ The blog has articles in two areas: coloring and learning for young children, an
   - Cloud Hop: https://jojosblocks.online/games/cloud-hop/
   - Hex Garden: https://jojosblocks.online/games/hex-garden/
   - Beat Blocks: https://jojosblocks.online/games/beat-blocks/
+  - Perfect Circle: https://jojosblocks.online/games/perfect-circle/
 
 ### Shop
 
 - Page: https://jojosblocks.online/shop/
-- What it is: The shop, all in one place — the coloring and activity books, the bundle, the paperback, the flower stickers and the New-Year Reset Kit. Digital books and the reset kit are sold on Gumroad, stickers on Ko-fi, the paperback on Amazon. This site takes no payment itself.
+- What it is: The shop, all in one place — the coloring and activity books, the bundle, the paperback, the flower stickers and the New-Year Reset Kit, plus a print-on-demand range (tees, hoodies, mugs, tote bags, posters, blankets and more, printed and shipped by Printify). Digital books and the reset kit are sold on Gumroad, stickers on Ko-fi, the paperback on Amazon. This site takes no payment itself.
 - The older /products/ address redirects to the Shop.
 
 ### Recommended Products
