@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Perfect Circle cover art">
+<title>Perfect Circle — draw a freehand circle around the dot and get a score for how perfect it is</title>
+<rect width="640" height="360" fill="#2B2D42"/>
+<g fill="#FFF9F0" opacity=".35">
+<circle cx="72" cy="70" r="5"/>
+<circle cx="568" cy="70" r="5"/>
+<circle cx="72" cy="290" r="5"/>
+</g>
+<g fill="#FFC94D" opacity=".8">
+<circle cx="150" cy="90" r="6"/>
+<circle cx="490" cy="90" r="6"/>
+<circle cx="150" cy="270" r="6"/>
+</g>
+<circle cx="320" cy="180" r="110" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="3 9" opacity=".3"/>
+<path d="M 403,97 C 420,112 428,145 428,180 C 428,215 418,245 402,262 C 385,282 350,292 320,284 C 288,276 255,272 239,261 C 224,250 220,215 220,180 C 220,145 228,118 241,101 C 255,82 290,70 320,78" fill="none" stroke="#2EC4B6" stroke-width="13" stroke-linecap="round"/>
+<path d="M 320,78 C 355,86 385,84 403,97" fill="none" stroke="#FFC94D" stroke-width="13" stroke-linecap="round"/>
+<circle cx="403" cy="97" r="10" fill="#FFC94D" stroke="#FFF9F0" stroke-width="3"/>
+<circle cx="320" cy="180" r="20" fill="none" stroke="#FFC94D" stroke-width="2" opacity=".5"/>
+<circle cx="320" cy="180" r="11" fill="#FFC94D"/>
+<text x="600" y="288" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#FFF9F0" opacity=".8">LIVE SCORE</text>
+<text x="600" y="332" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="800" fill="#FFC94D">98.7%</text>
+</svg>
