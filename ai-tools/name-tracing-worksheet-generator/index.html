@@ -118,15 +118,15 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
 .ait-sheet-inst{color:#6b7280;margin-top:6px}
 .ait-trace-row{position:relative;margin-bottom:34px}
 .ait-trace-row:last-of-type{margin-bottom:8px}
-.ait-guide{position:relative;height:96px;margin-left:20px}
-.ait-guide::before{content:"";position:absolute;left:0;right:0;top:14px;border-top:2px solid #D9E4EC}
-.ait-guide::after{content:"";position:absolute;left:0;right:0;bottom:14px;border-top:2.5px solid #9FB6C9}
-.ait-guide .ait-mid{position:absolute;left:0;right:0;top:50%;border-top:2px dashed #C8D8E4}
-.ait-guide .ait-words{position:absolute;left:6px;right:6px;top:50%;transform:translateY(-54%);white-space:nowrap;overflow:hidden;font-weight:800;letter-spacing:.06em;line-height:1}
+.ait-guide{position:relative;height:calc(var(--ait-fs,72px)*1.1);margin-left:20px}
+.ait-guide::before{content:"";position:absolute;left:0;right:0;top:calc(var(--ait-fs,72px)*0.0725);border-top:2px solid #D9E4EC}
+.ait-guide::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--ait-fs,72px)*0.3);border-top:2.5px solid #9FB6C9}
+.ait-guide .ait-mid{position:absolute;left:0;right:0;top:calc(var(--ait-fs,72px)*0.254);border-top:2px dashed #C8D8E4}
+.ait-guide .ait-words{position:absolute;left:6px;right:6px;top:calc(var(--ait-fs,72px)*-0.064);white-space:nowrap;font-weight:800;letter-spacing:.06em;line-height:1}
 .ait-words.ait-example{color:#e8503a}
-.ait-words.ait-trace{color:transparent;-webkit-text-stroke:2.2px #8A97A5}
+.ait-words.ait-trace{color:transparent;-webkit-text-stroke:calc(var(--ait-fs,72px)*0.03) #8A97A5}
 .ait-words.ait-faint{color:#D8E2EA}
-.ait-dot{position:absolute;left:-2px;top:50%;transform:translate(-130%,-50%);width:13px;height:13px;border-radius:50%;background:#0e9594}
+.ait-dot{position:absolute;left:-2px;top:calc(var(--ait-fs,72px)*0.527);transform:translate(-130%,-50%);width:13px;height:13px;border-radius:50%;background:#0e9594}
 .ait-rowtag{position:absolute;right:0;top:-24px;font-size:12.5px;font-weight:700;color:#6b7280;letter-spacing:.06em;text-transform:uppercase}
 .ait-sheet-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:2px solid #f0e2c8;margin-top:26px;padding-top:14px;font-size:13.5px;color:#6b7280;font-weight:600;flex-wrap:wrap}
 .ait-sheet-foot .ait-site{color:#0e9594;font-weight:800}
@@ -151,7 +151,6 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
 @media (max-width:640px){
   .ait{padding:30px 0 56px}
   .ait-sheet{padding:30px 20px 22px}
-  .ait-guide{height:76px}
   .ait-trace-row{margin-bottom:26px}
   .ait-controls{padding:18px}
   .ait-actions .ait-btn{flex:1 1 100%}
@@ -199,10 +198,10 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
 <nav class="dept" aria-label="Departments"><div class="wrap" id="deptNav">
   <a href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home</a>
   <a href="../../shop/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Shop</a>
+  <a href="../../ai-tools/" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI Tools</a>
   
   <span class="has-fly"><a href="../../free-resources/" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M5 12v9h14v-9"/><path d="M12 8s-1.5-5-4.5-5C5 3 4 5 5.5 6.5 7 8 12 8 12 8zm0 0s1.5-5 4.5-5C19 3 20 5 18.5 6.5 17 8 12 8 12 8z"/></svg>Free resources</a><span class="flyout"><a href="../../free-resources/category/coloring/">Coloring</a><a href="../../free-resources/category/learn-to-draw/">Learn to draw</a><a href="../../free-resources/category/worksheets/">Worksheets</a><a href="../../free-resources/category/planners/">Planners</a><a href="../../free-resources/category/printables/">Printables</a><a href="../../free-resources/category/wallpapers/">Wallpapers</a><a href="../../free-resources/category/ai/">AI</a><a href="../../free-resources/category/stickers/">Stickers</a><a class="viewall" href="../../free-resources/">View all →</a></span></span>
   <span class="has-fly"><a href="../../games/" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7.5 11v3.5M5.8 12.7h3.5"/><circle cx="16" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="18.2" cy="14" r="1" fill="currentColor" stroke="none"/></svg>Games & play</a><span class="flyout"><a href="../../games/category/puzzle/">Puzzle</a><a href="../../games/category/arcade/">Arcade</a><a href="../../games/category/casual/">Casual</a><a href="../../games/category/educational/">Educational</a><a class="viewall" href="../../games/">View all →</a></span></span>
-  <a href="../../ai-tools/" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI Tools</a>
   <span class="has-fly"><a href="../../blog/" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>Blog</a><span class="flyout"><a href="../../blog/category/guides/" class="on">Guides</a><a href="../../blog/category/activities/">Activities</a><a href="../../blog/category/fun-facts/">Fun facts</a><a class="viewall" href="../../blog/">View all →</a></span></span>
 </div></nav>
 <main id="main">
@@ -216,7 +215,7 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
   <section class="ait-controls" aria-label="Worksheet options">
     <div class="ait-field">
       <label for="aitChildName">Child's name</label>
-      <input type="text" id="aitChildName" value="Aarav" maxlength="24" autocomplete="off" placeholder="e.g. Aarav">
+      <input type="text" id="aitChildName" value="JoJo" maxlength="24" autocomplete="off" placeholder="e.g. JoJo">
       <p class="ait-msg" id="aitNameMsg" role="alert"></p>
     </div>
     <div class="ait-rowflex">
@@ -246,7 +245,7 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
   <div class="ait-sheet" id="aitSheet" aria-label="Tracing worksheet preview">
     <div class="ait-sheet-head">
       <span class="ait-kicker">Handwriting Practice</span>
-      <div class="ait-sheet-title">Trace your name, <span class="ait-name" id="aitSheetName">Aarav</span>!</div>
+      <div class="ait-sheet-title">Trace your name, <span class="ait-name" id="aitSheetName">JoJo</span>!</div>
       <p class="ait-sheet-inst">Start at the green dot. Trace inside the letters, then try it all by yourself on the last line.</p>
     </div>
     <div id="aitRows"></div>
@@ -314,7 +313,7 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
     var n = raw.trim().replace(/\s+/g,' ');
     if(style === 'upper') return n.toUpperCase();
     if(style === 'lower') return n.toLowerCase();
-    return n.split(' ').map(function(w){ return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }).join(' ');
+    return n.split(' ').map(function(w){ return w.split('-').map(function(s){ if(/[A-Z]/.test(s) && /[a-z]/.test(s)) return s.charAt(0).toUpperCase() + s.slice(1); return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); }).join('-'); }).join(' ');
   }
   function fontSizeFor(name){
     var len = name.replace(/\s/g,'').length;
@@ -328,7 +327,7 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
   function makeRow(tag, text, cls, size){
     var row = document.createElement('div'); row.className = 'ait-trace-row';
     var tagEl = document.createElement('span'); tagEl.className = 'ait-rowtag'; tagEl.textContent = tag; row.appendChild(tagEl);
-    var guide = document.createElement('div'); guide.className = 'ait-guide';
+    var guide = document.createElement('div'); guide.className = 'ait-guide'; guide.style.setProperty('--ait-fs', size + 'px');
     var mid = document.createElement('div'); mid.className = 'ait-mid'; guide.appendChild(mid);
     var dot = document.createElement('span'); dot.className = 'ait-dot'; guide.appendChild(dot);
     var words = document.createElement('div'); words.className = 'ait-words ' + cls;
@@ -348,6 +347,17 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
     rowsBox.appendChild(makeRow('Look', name, 'ait-example', size));
     for(var i = 0; i < rowCount; i++){ rowsBox.appendChild(makeRow('Trace', name, 'ait-trace', size)); }
     rowsBox.appendChild(makeRow('Your turn', name.charAt(0), 'ait-faint', size));
+    rowsBox.querySelectorAll('.ait-guide').forEach(function(g){
+      var w = g.querySelector('.ait-words');
+      var avail = g.clientWidth - 12;
+      var range = document.createRange(); range.selectNodeContents(w);
+      var need = range.getBoundingClientRect().width;
+      if(need > avail && avail > 0){
+        var fitted = Math.max(20, Math.floor(size * avail / need));
+        w.style.fontSize = fitted + 'px';
+        g.style.setProperty('--ait-fs', fitted + 'px');
+      }
+    });
   }
   function wireSeg(id, attr, apply){
     var seg = document.getElementById(id);
@@ -360,6 +370,7 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
   wireSeg('aitStyleSeg', 'data-style', function(v){ style = v; });
   wireSeg('aitRowsSeg', 'data-rows', function(v){ rowCount = parseInt(v, 10); });
   nameInput.addEventListener('input', render);
+  var resizeTimer; window.addEventListener('resize', function(){ clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); });
   document.getElementById('aitMakeBtn').addEventListener('click', render);
   document.getElementById('aitPrintBtn').addEventListener('click', function(){
     render();
@@ -379,9 +390,9 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
     <div>
       <h4>Shop</h4>
       <a href="../../shop/">Shop</a>
+      <a href="../../ai-tools/" class="on">AI Tools</a>
       <a href="../../free-resources/">Free Resources</a>
       <a href="../../games/">Games &amp; Play</a>
-      <a href="../../ai-tools/" class="on">AI Tools</a>
       <a href="../../blog/">Blog</a>
     </div>
     <div>
@@ -418,10 +429,10 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
 <div class="tabbar"><nav aria-label="Quick navigation">
   <a href="../../" data-tab="home"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>Home</a>
   <a href="../../shop/" data-tab="shop"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>Shop</a>
+  <a href="../../ai-tools/" data-tab="ai-tools" class="on"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>AI Tools</a>
   <a href="../../shop/" data-tab="products"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>Products</a>
   <a href="../../free-resources/" data-tab="free"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M5 12v9h14v-9"/><path d="M12 8s-1.5-5-4.5-5C5 3 4 5 5.5 6.5 7 8 12 8 12 8zm0 0s1.5-5 4.5-5C19 3 20 5 18.5 6.5 17 8 12 8 12 8z"/></svg></span>Resources</a>
   <a href="../../games/" data-tab="games"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7.5 11v3.5M5.8 12.7h3.5"/><circle cx="16" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="18.2" cy="14" r="1" fill="currentColor" stroke="none"/></svg></span>Games</a>
-  <a href="../../ai-tools/" data-tab="ai-tools" class="on"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>AI Tools</a>
   <a href="#" data-tab="search" id="tabSearch"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>Search</a>
 </nav></div>
 <div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
