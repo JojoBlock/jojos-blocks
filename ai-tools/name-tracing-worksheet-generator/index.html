@@ -116,13 +116,14 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
 .ait-sheet-title{font-family:'Archivo',sans-serif;font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1.2;color:#2d3142}
 .ait-sheet-title .ait-name{color:#e8503a}
 .ait-sheet-inst{color:#6b7280;margin-top:6px}
-.ait-trace-row{position:relative;margin-bottom:34px}
+.ait-trace-row{position:relative;margin-bottom:26px}
 .ait-trace-row:last-of-type{margin-bottom:8px}
-.ait-guide{position:relative;height:calc(var(--ait-fs,72px)*1.1);margin-left:20px}
-.ait-guide::before{content:"";position:absolute;left:0;right:0;top:calc(var(--ait-fs,72px)*0.0725);border-top:2px solid #D9E4EC}
-.ait-guide::after{content:"";position:absolute;left:0;right:0;bottom:calc(var(--ait-fs,72px)*0.3);border-top:2.5px solid #9FB6C9}
-.ait-guide .ait-mid{position:absolute;left:0;right:0;top:calc(var(--ait-fs,72px)*0.254);border-top:2px dashed #C8D8E4}
-.ait-guide .ait-words{position:absolute;left:6px;right:6px;top:calc(var(--ait-fs,72px)*-0.064);white-space:nowrap;font-weight:800;letter-spacing:.06em;line-height:1}
+.ait-guide{position:relative;height:calc(var(--ait-fs,72px)*1.16);margin-left:20px}
+.ait-guide::before{content:"";position:absolute;left:0;right:0;top:calc(var(--ait-fs,72px)*0.0725);border-top:1.5px solid #E1EBF2}
+.ait-guide::after{content:"";position:absolute;left:0;right:0;top:calc(var(--ait-fs,72px)*0.8);border-top:2px dashed #AEC6D8}
+.ait-guide .ait-mid{position:absolute;left:0;right:0;top:calc(var(--ait-fs,72px)*0.254);border-top:1.5px dashed #D7E4EE}
+.ait-guide .ait-desc{position:absolute;left:0;right:0;top:calc(var(--ait-fs,72px)*1.05);border-top:1.5px dashed #E1EBF2}
+.ait-guide .ait-words{position:absolute;z-index:2;left:6px;right:6px;top:calc(var(--ait-fs,72px)*-0.064);white-space:nowrap;font-weight:800;letter-spacing:.06em;line-height:1}
 .ait-words.ait-example{color:#e8503a}
 .ait-words.ait-trace{color:transparent;-webkit-text-stroke:calc(var(--ait-fs,72px)*0.03) #8A97A5}
 .ait-words.ait-faint{color:#D8E2EA}
@@ -151,7 +152,7 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
 @media (max-width:640px){
   .ait{padding:30px 0 56px}
   .ait-sheet{padding:30px 20px 22px}
-  .ait-trace-row{margin-bottom:26px}
+  .ait-trace-row{margin-bottom:20px}
   .ait-controls{padding:18px}
   .ait-actions .ait-btn{flex:1 1 100%}
   .ait-cta{justify-content:center;text-align:center}
@@ -163,7 +164,7 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
   .ait .wrap{max-width:none;padding:0}
   .ait .crumbs,.ait-brand,.ait h1,.ait-lede,.ait-note,.ait-controls,.ait-copy,.ait-cta{display:none !important}
   .ait-sheet{box-shadow:none;border-radius:0;max-width:none;margin:0;padding:18mm 16mm 12mm}
-  .ait-words.ait-example,.ait-sheet-title .ait-name,.ait-dot,.ait-stars,.ait-sheet-foot .ait-sbrand img{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ait-words.ait-example,.ait-sheet-title .ait-name,.ait-dot,.ait-stars,.ait-sheet-foot .ait-sbrand img,.ait-guide::before,.ait-guide::after,.ait-guide .ait-mid,.ait-guide .ait-desc{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   @page{size:A4;margin:0}
 }
 </style>
@@ -329,6 +330,7 @@ src="https://ct.pinterest.com/v3/?event=init&tid=2614299974172&noscript=1" />
     var tagEl = document.createElement('span'); tagEl.className = 'ait-rowtag'; tagEl.textContent = tag; row.appendChild(tagEl);
     var guide = document.createElement('div'); guide.className = 'ait-guide'; guide.style.setProperty('--ait-fs', size + 'px');
     var mid = document.createElement('div'); mid.className = 'ait-mid'; guide.appendChild(mid);
+    var desc = document.createElement('div'); desc.className = 'ait-desc'; guide.appendChild(desc);
     var dot = document.createElement('span'); dot.className = 'ait-dot'; guide.appendChild(dot);
     var words = document.createElement('div'); words.className = 'ait-words ' + cls;
     words.style.fontSize = size + 'px'; words.textContent = text; guide.appendChild(words);
