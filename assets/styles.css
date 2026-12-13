@@ -515,8 +515,8 @@ footer.site .fine{border-top:1px solid #26282C;padding-top:20px;font-size:13px;d
    vertically centred — 64px + safe-area, matching the body's
    padding-bottom so no content hides under it. */
 .tabbar{height:calc(64px + env(safe-area-inset-bottom))}
-.tabbar nav{display:grid;grid-template-columns:repeat(6,1fr);height:100%}
-.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:'Archivo',sans-serif;font-size:12px;line-height:1.15;text-align:center;font-weight:700;color:var(--muted);padding:6px 0;min-height:0;height:100%;position:relative}
+.tabbar nav{display:grid;grid-template-columns:repeat(7,1fr);height:100%}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:'Archivo',sans-serif;font-size:10.5px;line-height:1.15;text-align:center;font-weight:700;color:var(--muted);padding:6px 0;min-height:0;height:100%;position:relative}
 .tabbar a .ti{font-size:24px;line-height:1}
 .tabbar a.on{color:var(--ink)}
 .tabbar a.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;background:var(--ink)}
@@ -1247,7 +1247,7 @@ body.fr-phase2 .fr-section-head .fr-crumb-ic svg{width:100%;height:100%}
 }
 
 /* --- Bottom tab bar: 6 items, yellow underline on the active tab --- */
-.tabbar nav{grid-template-columns:repeat(6,1fr)}
+.tabbar nav{grid-template-columns:repeat(7,1fr)}
 .tabbar a .ti svg{width:24px;height:24px}
 .tabbar a.on{color:var(--ink)}
 .tabbar a.on::before{top:auto;bottom:0;left:22%;right:22%;height:3px;background:var(--yellow);border-radius:3px 3px 0 0}
@@ -1396,7 +1396,7 @@ body.fr-phase2 .fr-section-head .fr-crumb-ic svg{width:100%;height:100%}
   .ds-shop-bag{width:74px;height:74px;left:4px;top:50%;bottom:auto;transform:translateY(-50%)}
   .ds-shop-cat{width:84px;height:84px;right:4px;top:50%;bottom:auto;transform:translateY(-50%)}
   /* Tab bar labels: tighter so fewer wrap to two lines */
-  .tabbar a{font-size:11px}
+  .tabbar a{font-size:10px}
 }
 
 /* FIX #2 (2026-11-21): mobile-only utility. Elements with .mob-only are
